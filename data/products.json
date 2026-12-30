@@ -83,30 +83,6 @@
       "order": 2,
       "createdAt": "2026-12-30T13:34:00Z",
       "updatedAt": "2026-12-30T13:34:00Z"
-    },
-    {
-      "id": "demo-smartwatch",
-      "title": "[Mẫu] Đồng hồ thông minh AMOLED theo dõi sức khoẻ",
-      "image": "images/demo-watch.svg",
-      "url": "https://accesstrade.vn/",
-      "ctaText": "Xem giá",
-      "price": null,
-      "originalPrice": null,
-      "priceNote": "",
-      "currency": "VND",
-      "category": "Điện thoại",
-      "badge": "Đề xuất",
-      "affiliate": {
-        "provider": "accesstrade",
-        "productId": "",
-        "shopId": "",
-        "sourceUrl": "",
-        "autoUpdate": false,
-        "lastPriceSyncAt": null
-      },
-      "order": 3,
-      "createdAt": "2026-12-30T13:33:00Z",
-      "updatedAt": "2026-12-30T13:33:00Z"
     }
   ]
 }
