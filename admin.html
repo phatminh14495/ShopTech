@@ -26,6 +26,11 @@
       </a>
 
       <div class="header-actions">
+        <span id="adminAccountPill" class="account-pill is-admin is-hidden" title="">
+          <span class="acct-dot" aria-hidden="true"></span>
+          <span id="adminAccountEmail"></span>
+        </span>
+        <button type="button" id="adminLogoutBtn" class="btn btn-ghost btn-sm is-hidden">Đăng xuất</button>
         <a href="index.html" class="btn btn-outline btn-sm">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6" />
@@ -37,6 +42,9 @@
   </header>
 
   <main class="container admin-main">
+    <section id="adminAuthGate" class="card auth-gate is-hidden" aria-live="polite"></section>
+
+    <div id="adminWorkspace">
     <!-- GitHub Connection Card -->
     <section class="card" aria-label="Kết nối GitHub">
       <div class="card-header">
@@ -346,10 +354,14 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>
