@@ -104,13 +104,6 @@
     categoryTagList: document.getElementById("categoryTagList"),
     saveSettingsBtn: document.getElementById("saveSettingsBtn"),
 
-    adminAuthGate: document.getElementById("adminAuthGate"),
-    adminAuthSetupNotice: document.getElementById("adminAuthSetupNotice"),
-    adminWorkspace: document.getElementById("adminWorkspace"),
-    adminAccountPill: document.getElementById("adminAccountPill"),
-    adminAccountEmail: document.getElementById("adminAccountEmail"),
-    adminLogoutBtn: document.getElementById("adminLogoutBtn"),
-
     toastContainer: document.getElementById("toastContainer")
   };
 
@@ -957,69 +950,7 @@
     els.settingsForm.addEventListener("submit", handleSaveSettings);
   }
 
-  async function verifyAdminAccess() {
-    const auth = window.ShopTechAuth;
-    if (!auth || !auth.isConfigured()) {
-      els.adminAuthSetupNotice?.classList.remove("is-hidden");
-      els.adminAuthGate?.classList.add("is-hidden");
-      els.adminWorkspace?.classList.remove("is-hidden");
-      return true;
-    }
-
-    els.adminWorkspace?.classList.add("is-hidden");
-    els.adminAuthGate?.classList.remove("is-hidden");
-    els.adminAuthGate.innerHTML = `<p style="margin:0;color:var(--text-muted);">Đang kiểm tra quyền truy cập Admin...</p>`;
-
-    const user = await auth.getUser();
-    if (!user) {
-      els.adminAuthGate.innerHTML = `
-        <h2 class="card-title" style="margin-bottom:8px;">Yêu cầu đăng nhập Admin</h2>
-        <p class="card-subtitle" style="margin-bottom:18px;">Chỉ email quản trị viên đã xác thực mã OTP mới truy cập được trang này.</p>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <a href="login.html?next=admin.html" class="btn btn-primary">Đăng nhập ngay</a>
-          <a href="index.html" class="btn btn-outline">Về trang chủ</a>
-        </div>
-      `;
-      return false;
-    }
-
-    if (!auth.isAdmin(user)) {
-      els.adminAuthGate.innerHTML = `
-        <h2 class="card-title" style="margin-bottom:8px;color:var(--danger);">Không có quyền truy cập</h2>
-        <p class="card-subtitle" style="margin-bottom:18px;">
-          Tài khoản <strong>${escapeHtml(user.email || "")}</strong> không phải tài khoản quản trị viên của ShopTech.
-        </p>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <button type="button" id="gateSwitchBtn" class="btn btn-primary">Đổi tài khoản</button>
-          <a href="index.html" class="btn btn-outline">Về trang chủ</a>
-        </div>
-      `;
-      document.getElementById("gateSwitchBtn")?.addEventListener("click", async () => {
-        await auth.signOut();
-        window.location.href = "login.html?next=admin.html";
-      });
-      return false;
-    }
-
-    els.adminAuthGate.classList.add("is-hidden");
-    els.adminWorkspace?.classList.remove("is-hidden");
-    if (els.adminAccountPill && els.adminAccountEmail) {
-      els.adminAccountPill.classList.remove("is-hidden");
-      els.adminAccountPill.title = user.email || "";
-      els.adminAccountEmail.textContent = auth.shortEmail(user.email);
-    }
-    els.adminLogoutBtn?.classList.remove("is-hidden");
-    els.adminLogoutBtn?.addEventListener("click", async () => {
-      await auth.signOut();
-      window.location.href = "index.html";
-    });
-    return true;
-  }
-
   async function init() {
-    const allowed = await verifyAdminAccess();
-    if (!allowed) return;
-
     const savedOwner = localStorage.getItem(STORAGE_KEYS.owner);
     const savedRepo = localStorage.getItem(STORAGE_KEYS.repo);
     const savedBranch = localStorage.getItem(STORAGE_KEYS.branch);
