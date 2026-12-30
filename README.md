@@ -79,32 +79,12 @@ Repo đã chuẩn bị sẵn:
 
 Khi muốn bật, bạn chỉ cần điền logic gọi API chính thức cho nền tảng tương ứng trong `scripts/sync-prices.mjs` và bật `autoUpdate: true` cho sản phẩm trong trang Admin.
 
-## Đăng ký tài khoản, xác thực mã OTP 6 số & Ẩn nút Admin (Supabase Auth)
+## Ẩn/hiện nút Admin trên trang chủ
 
-Nút **Admin** trên trang chủ và liên kết **Quản trị (Admin)** ở footer **mặc định được ẩn hoàn toàn** với mọi người dùng. Chỉ khi đúng `adminEmail` đã xác thực mã OTP 6 số đăng nhập thì nút Admin mới hiện ra và chuyển thẳng vào `admin.html`.
-
-### Các bước kích hoạt (miễn phí, khoảng 3 phút)
-
-1. Tạo project miễn phí tại [Supabase](https://supabase.com/dashboard).
-2. Vào **Authentication → Sign In / Providers → Email** và đảm bảo **Confirm email** đang **bật**.
-3. Vào **Authentication → Emails → Templates → Confirm signup** và chỉnh nội dung email dùng mã 6 số `{{ .Token }}`, ví dụ:
-   ```html
-   <h2>Mã xác nhận tài khoản ShopTech</h2>
-   <p>Mã xác nhận 6 chữ số của bạn là:</p>
-   <h1>{{ .Token }}</h1>
-   <p>Vui lòng nhập mã này trên trang đăng ký để kích hoạt tài khoản.</p>
-   ```
-4. Vào **Authentication → URL Configuration**:
-   - **Site URL:** `https://phatminh14495.github.io/ShopTech/`
-   - **Redirect URLs:** thêm `https://phatminh14495.github.io/ShopTech/**`
-5. Vào **Project Settings → API**, lấy **Project URL** và **anon / public key** (KHÔNG dùng `service_role` key!).
-6. Điền vào file [`auth-config.js`](auth-config.js) rồi commit/push lên GitHub:
-   ```js
-   window.SHOPTECH_AUTH_CONFIG = {
-     supabaseUrl: "https://xxxxx.supabase.co",
-     supabaseAnonKey: "eyJ...",
-     adminEmail: "email-cua-ban@gmail.com"
-   };
-   ```
-
-> **Lưu ý bảo mật:** Trên GitHub Pages (web tĩnh), kiểm tra `adminEmail` ở frontend giúp ẩn/hiện giao diện Admin và điều hướng đăng nhập đúng vai trò. Quyền ghi thực tế lên repository `ShopTech` vẫn luôn được bảo vệ an toàn bởi **GitHub Personal Access Token** của riêng bạn.
+Nút **Admin** ở header và link **Quản trị (Admin)** ở footer **mặc định ẩn hoàn toàn** với khách truy cập.
+- Trên trình duyệt của riêng bạn, chỉ cần mở 1 lần:
+  `https://phatminh14495.github.io/ShopTech/?admin=1`
+  *(hoặc lưu GitHub Token trong `admin.html`)* là nút **Admin** sẽ tự hiện trên máy của bạn.
+- Để ẩn lại trên máy đó, mở:
+  `https://phatminh14495.github.io/ShopTech/?admin=0`
+- Hoặc bạn cứ đánh dấu (bookmark) thẳng link `https://phatminh14495.github.io/ShopTech/admin.html`. Mọi thao tác sửa/đăng sản phẩm đều bắt buộc phải có **GitHub Personal Access Token** của bạn nên người khác không thể thay đổi dữ liệu.
