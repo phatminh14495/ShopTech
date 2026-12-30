@@ -35,7 +35,14 @@
     emptyState: document.getElementById("emptyState"),
     emptyTitle: document.getElementById("emptyTitle"),
     emptyDesc: document.getElementById("emptyDesc"),
-    resetFilterBtn: document.getElementById("resetFilterBtn")
+    resetFilterBtn: document.getElementById("resetFilterBtn"),
+    headerAdminBtn: document.getElementById("headerAdminBtn"),
+    headerAccountPill: document.getElementById("headerAccountPill"),
+    headerAccountName: document.getElementById("headerAccountName"),
+    headerLogoutBtn: document.getElementById("headerLogoutBtn"),
+    headerLoginBtn: document.getElementById("headerLoginBtn"),
+    footerAdminLink: document.getElementById("footerAdminLink"),
+    footerLoginLink: document.getElementById("footerLoginLink")
   };
 
   function normalizeText(value) {
@@ -318,6 +325,61 @@
     }
   }
 
+  function renderAuthUI(user) {
+    const auth = window.ShopTechAuth;
+    const isAdminUser = Boolean(auth && auth.isAdmin(user));
+
+    // Admin button & link stay hidden unless logged in with verified adminEmail
+    els.headerAdminBtn?.classList.toggle("is-hidden", !isAdminUser);
+    els.footerAdminLink?.classList.toggle("is-hidden", !isAdminUser);
+
+    if (user) {
+      els.headerLoginBtn?.classList.add("is-hidden");
+      els.headerLogoutBtn?.classList.remove("is-hidden");
+      els.footerLoginLink?.classList.add("is-hidden");
+      if (els.headerAccountPill && els.headerAccountName) {
+        els.headerAccountPill.classList.remove("is-hidden");
+        els.headerAccountPill.classList.toggle("is-admin", isAdminUser);
+        els.headerAccountPill.title = user.email || "";
+        els.headerAccountName.textContent = isAdminUser
+          ? "Admin"
+          : (auth ? auth.shortEmail(user.email) : (user.email || "Tài khoản"));
+      }
+    } else {
+      els.headerLoginBtn?.classList.remove("is-hidden");
+      els.headerLogoutBtn?.classList.add("is-hidden");
+      els.footerLoginLink?.classList.remove("is-hidden");
+      els.headerAccountPill?.classList.add("is-hidden");
+    }
+  }
+
+  async function initAuth() {
+    const auth = window.ShopTechAuth;
+    if (!auth) return;
+
+    els.headerLogoutBtn?.addEventListener("click", async () => {
+      try {
+        await auth.signOut();
+      } finally {
+        renderAuthUI(null);
+      }
+    });
+
+    if (!auth.isConfigured()) {
+      renderAuthUI(null);
+      return;
+    }
+
+    try {
+      const user = await auth.getUser();
+      renderAuthUI(user);
+      auth.onAuthStateChange((nextUser) => renderAuthUI(nextUser));
+    } catch {
+      renderAuthUI(null);
+    }
+  }
+
   bindEvents();
+  initAuth();
   loadData();
 })();
