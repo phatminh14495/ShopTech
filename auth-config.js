@@ -7,7 +7,7 @@
  * - `adminEmail`: chỉ email này (đã xác thực OTP) mới hiện nút Admin và vào thẳng trang quản trị.
  */
 window.SHOPTECH_AUTH_CONFIG = {
-  supabaseUrl: "",       // Ví dụ: "https://abcdefghijkl.supabase.co"
-  supabaseAnonKey: "",   // Ví dụ: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  supabaseUrl: "https://kpwxzbvbctjjcpwbeyaf.supabase.co",
+  supabaseAnonKey: "sb_publishable_6TZYxi_ZC5U6etvpl9-5hQ_yeVDHAeS",
   adminEmail: "phatminh14495@gmail.com"
 };
