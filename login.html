@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập &amp; Đăng ký — ShopTech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Về trang chủ ShopTech">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+          </svg>
+        </span>
+        <span>ShopTech</span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          Trang chủ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+          </svg>
+        </span>
+        <h1 id="authHeading">Tài khoản ShopTech</h1>
+        <p id="authSubheading">Đăng nhập hoặc tạo tài khoản bằng email.</p>
+      </div>
+
+      <!-- Setup notice when auth-config.js is empty -->
+      <div id="authConfigBanner" class="status-banner is-warning is-hidden">
+        <div>
+          <strong>Chưa cấu hình Supabase Auth.</strong> Hãy điền <code>supabaseUrl</code>, <code>supabaseAnonKey</code> và <code>adminEmail</code> trong file <code>auth-config.js</code> để bật đăng ký/xác nhận mã OTP qua email.
+        </div>
+      </div>
+
+      <!-- Alert box -->
+      <div id="authAlert" class="status-banner is-hidden" role="alert"></div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs" id="authTabs" role="tablist">
+        <button type="button" class="auth-tab is-active" data-mode="login" role="tab">Đăng nhập</button>
+        <button type="button" class="auth-tab" data-mode="signup" role="tab">Đăng ký</button>
+      </div>
+
+      <!-- View 1: Login -->
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" class="input" type="email" autocomplete="email" placeholder="ban@gmail.com" required />
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Mật khẩu</label>
+          <div class="password-wrap">
+            <input id="loginPassword" class="input" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required />
+            <button type="button" class="pw-toggle" data-toggle-pw="loginPassword" aria-label="Hiện/ẩn mật khẩu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">Đăng nhập</button>
+      </form>
+
+      <!-- View 2: Sign Up -->
+      <form id="signupForm" class="is-hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="field">
+          <label for="signupEmail">Email</label>
+          <input id="signupEmail" class="input" type="email" autocomplete="email" placeholder="ban@gmail.com" required />
+        </div>
+
+        <div class="field">
+          <label for="signupPassword">Mật khẩu mạnh</label>
+          <div class="password-wrap">
+            <input id="signupPassword" class="input" type="password" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự..." required />
+            <button type="button" class="pw-toggle" data-toggle-pw="signupPassword" aria-label="Hiện/ẩn mật khẩu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+
+          <div class="strength-wrap" aria-live="polite">
+            <div class="strength-bar">
+              <span class="strength-seg" id="seg1"></span>
+              <span class="strength-seg" id="seg2"></span>
+              <span class="strength-seg" id="seg3"></span>
+              <span class="strength-seg" id="seg4"></span>
+              <span class="strength-seg" id="seg5"></span>
+            </div>
+            <div class="strength-label" id="strengthLabel">Độ mạnh mật khẩu: Chưa nhập</div>
+            <div class="pw-rules">
+              <span class="pw-rule" id="ruleLength">≥ 8 ký tự</span>
+              <span class="pw-rule" id="ruleUpper">Chữ hoa (A-Z)</span>
+              <span class="pw-rule" id="ruleLower">Chữ thường (a-z)</span>
+              <span class="pw-rule" id="ruleDigit">Chữ số (0-9)</span>
+              <span class="pw-rule" id="ruleSpecial">Ký tự đặc biệt (!@#…)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="signupConfirm">Nhập lại mật khẩu</label>
+          <div class="password-wrap">
+            <input id="signupConfirm" class="input" type="password" autocomplete="new-password" placeholder="Xác nhận lại mật khẩu" required />
+            <button type="button" class="pw-toggle" data-toggle-pw="signupConfirm" aria-label="Hiện/ẩn mật khẩu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="hint" id="confirmHint"></span>
+        </div>
+
+        <button type="submit" id="signupSubmitBtn" class="btn btn-primary btn-block">Đăng ký &amp; Gửi mã xác nhận</button>
+      </form>
+
+      <!-- View 3: OTP Verification -->
+      <form id="otpForm" class="is-hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="text-align:center;font-size:0.88rem;color:var(--text-muted);">
+          Chúng tôi đã gửi mã xác nhận <strong>6 chữ số</strong> đến:<br />
+          <strong id="otpEmailDisplay" style="color:var(--text);"></strong>
+        </div>
+
+        <div class="otp-inputs" id="otpInputs" aria-label="Nhập mã xác nhận 6 số">
+          <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số 1" />
+          <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số 2" />
+          <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số 3" />
+          <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số 4" />
+          <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số 5" />
+          <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số 6" />
+        </div>
+
+        <button type="submit" id="otpSubmitBtn" class="btn btn-primary btn-block">Xác nhận tài khoản</button>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.82rem;">
+          <button type="button" id="resendOtpBtn" class="btn btn-ghost btn-sm" style="padding:0 6px;">Gửi lại mã</button>
+          <button type="button" id="backToSignupBtn" class="btn btn-ghost btn-sm" style="padding:0 6px;">Đổi email khác</button>
+        </div>
+      </form>
+
+      <div class="auth-divider">
+        <span>Quay lại</span>
+        <a href="index.html">Danh sách sản phẩm ShopTech</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
