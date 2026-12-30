@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — ShopTech</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Về trang chủ ShopTech">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+          </svg>
+        </span>
+        <span>ShopTech <span style="font-weight:500;color:var(--text-subtle);font-size:0.9rem">/ Admin</span></span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          Xem trang web
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- GitHub Connection Card -->
+    <section class="card" aria-label="Kết nối GitHub">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Kết nối kho lưu trữ GitHub</h1>
+          <p class="card-subtitle">
+            Mọi ảnh tải lên và link sản phẩm sẽ được lưu trực tiếp vào repository GitHub để tất cả người dùng đều thấy (GitHub Pages cập nhật sau ~30–60 giây).
+          </p>
+        </div>
+        <span id="connectionPill" class="pill pill-subtle">Chưa kết nối Token</span>
+      </div>
+
+      <div id="connectionBanner" class="status-banner is-warning">
+        <div>
+          Bạn đang xem ở chế độ <strong>chỉ đọc</strong>. Hãy dán <strong>GitHub Personal Access Token</strong> (chỉ cấp quyền <code>Contents: Read and write</code> cho repo <code>ShopTech</code>) rồi bấm <strong>Kết nối &amp; Kiểm tra</strong> để thêm/sửa/xóa và upload ảnh.
+        </div>
+      </div>
+
+      <form id="connectForm" autocomplete="off">
+        <div class="form-grid-4">
+          <div class="field">
+            <label for="ghOwner">GitHub Username</label>
+            <input id="ghOwner" class="input" type="text" value="phatminh14495" required />
+          </div>
+          <div class="field">
+            <label for="ghRepo">Tên Repository</label>
+            <input id="ghRepo" class="input" type="text" value="ShopTech" required />
+          </div>
+          <div class="field">
+            <label for="ghBranch">Nhánh (Branch)</label>
+            <input id="ghBranch" class="input" type="text" value="main" required />
+          </div>
+          <div class="field">
+            <label for="ghToken">Personal Access Token</label>
+            <input id="ghToken" class="input" type="password" placeholder="github_pat_... hoặc ghp_..." />
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;">
+          <label class="checkbox-row">
+            <input id="rememberToken" type="checkbox" />
+            <span>Lưu token trên trình duyệt máy này (chỉ bật trên máy cá nhân)</span>
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="disconnectBtn" class="btn btn-outline btn-sm is-hidden">Ngắt kết nối &amp; Xóa token</button>
+            <button type="submit" id="connectBtn" class="btn btn-accent btn-sm">Kết nối &amp; Kiểm tra</button>
+          </div>
+        </div>
+      </form>
+
+      <details class="collapsible" style="margin-top:14px;">
+        <summary>Hướng dẫn lấy GitHub Token (chỉ mất 1 phút)</summary>
+        <div class="collapsible-body">
+          <ol class="guide-steps">
+            <li>Vào <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">GitHub → Fine-grained personal access tokens</a>.</li>
+            <li>Đặt tên (ví dụ <code>ShopTech Admin</code>) và chọn thời hạn sử dụng.</li>
+            <li>Ở mục <strong>Repository access</strong>, chọn <strong>Only select repositories</strong> → chọn <code>ShopTech</code>.</li>
+            <li>Ở mục <strong>Permissions → Repository permissions → Contents</strong>, chọn <strong>Read and write</strong>.</li>
+            <li>Bấm <strong>Generate token</strong>, copy mã token và dán vào ô phía trên.</li>
+          </ol>
+        </div>
+      </details>
+    </section>
+
+    <!-- Workspace Tabs -->
+    <nav class="tabs" aria-label="Khu vực quản trị">
+      <button type="button" class="tab-btn is-active" data-tab="products">Quản lý sản phẩm (<span id="adminProductCount">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="settings">Cài đặt shop &amp; Danh mục</button>
+      <button type="button" class="tab-btn" data-tab="affiliate">API Affiliate (mở rộng sau)</button>
+    </nav>
+
+    <!-- Tab 1: Products -->
+    <section id="tab-products" class="admin-layout">
+      <!-- Form -->
+      <div class="card admin-sticky">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="formTitle">Thêm sản phẩm mới</h2>
+            <p class="card-subtitle">Tải ảnh trực tiếp từ máy hoặc dán link ảnh bên dưới.</p>
+          </div>
+          <button type="button" id="cancelEditBtn" class="btn btn-ghost btn-sm is-hidden">Huỷ sửa</button>
+        </div>
+
+        <form id="productForm" style="display:flex;flex-direction:column;gap:14px;">
+          <!-- Image upload -->
+          <div class="field">
+            <label for="imageFileInput">Ảnh sản phẩm *</label>
+            <div class="dropzone" id="dropzone">
+              <input id="imageFileInput" type="file" accept="image/*" aria-label="Chọn ảnh sản phẩm" />
+              <div id="dropzoneEmpty">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 6px;color:var(--accent)" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <div style="font-size:0.86rem;font-weight:600;">Nhấn để chọn ảnh hoặc kéo thả vào đây</div>
+                <div style="font-size:0.75rem;color:var(--text-subtle);margin-top:2px;">Tự động nén nhẹ (WebP/JPEG, tối đa 1000px) trước khi đẩy lên GitHub</div>
+              </div>
+              <div id="dropzonePreview" class="dropzone-preview is-hidden">
+                <img id="previewImg" src="" alt="Xem trước ảnh sản phẩm" />
+                <div class="dropzone-meta">
+                  <strong id="previewName">Ảnh đã chọn</strong>
+                  <span id="previewInfo">Sẵn sàng tải lên</span>
+                </div>
+                <button type="button" id="clearImageBtn" class="btn btn-outline btn-sm" style="position:relative;z-index:2;">Đổi ảnh</button>
+              </div>
+            </div>
+            <input id="imageUrlInput" class="input" type="url" placeholder="Hoặc dán URL ảnh có sẵn (https://...)" style="margin-top:4px;" />
+          </div>
+
+          <div class="field">
+            <label for="prodTitle">Tên sản phẩm *</label>
+            <input id="prodTitle" class="input" type="text" placeholder="Ví dụ: Củ sạc nhanh GaN 65W Anker Nano II" required />
+          </div>
+
+          <div class="field">
+            <label for="prodUrl">Link sản phẩm / Affiliate *</label>
+            <input id="prodUrl" class="input" type="url" placeholder="https://s.shopee.vn/... hoặc https://vt.tiktok.com/..." required />
+            <span class="hint" id="detectedProviderHint">Hệ thống sẽ tự nhận diện Shopee / TikTok / Lazada / AccessTrade.</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="prodCategory">Danh mục</label>
+              <select id="prodCategory" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="prodBadge">Nhãn nổi bật</label>
+              <select id="prodBadge" class="select">
+                <option value="">Không có</option>
+                <option value="Hot">Hot</option>
+                <option value="Mới">Mới</option>
+                <option value="Sale">Sale</option>
+                <option value="Đề xuất">Đề xuất</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="prodPrice">Giá hiện tại (VND)</label>
+              <input id="prodPrice" class="input" type="number" min="0" step="1000" placeholder="Để trống → Xem giá" />
+            </div>
+            <div class="field">
+              <label for="prodOriginalPrice">Giá gốc (tuỳ chọn)</label>
+              <input id="prodOriginalPrice" class="input" type="number" min="0" step="1000" placeholder="Hiện % giảm giá" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="prodCtaText">Chữ trên nút</label>
+              <input id="prodCtaText" class="input" type="text" placeholder="Mặc định: Mua ngay" />
+            </div>
+            <div class="field">
+              <label for="prodPriceNote">Ghi chú giá</label>
+              <input id="prodPriceNote" class="input" type="text" placeholder="VD: Áp mã giảm 10%" />
+            </div>
+          </div>
+
+          <!-- Future Affiliate API metadata -->
+          <details class="collapsible">
+            <summary>Cài đặt Affiliate API (tự động giá sau này)</summary>
+            <div class="collapsible-body" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="affProvider">Nền tảng</label>
+                  <select id="affProvider" class="select">
+                    <option value="auto">Tự động nhận diện</option>
+                    <option value="shopee">Shopee</option>
+                    <option value="tiktok">TikTok Shop</option>
+                    <option value="lazada">Lazada</option>
+                    <option value="accesstrade">AccessTrade</option>
+                    <option value="direct">Link chính hãng</option>
+                    <option value="other">Khác</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="affProductId">Mã sản phẩm / SKU</label>
+                  <input id="affProductId" class="input" type="text" placeholder="Dành cho API" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="affShopId">Shop ID (tuỳ chọn)</label>
+                  <input id="affShopId" class="input" type="text" placeholder="VD: Shopee shop_id" />
+                </div>
+                <div class="field">
+                  <label for="affSourceUrl">Link gốc trước rút gọn</label>
+                  <input id="affSourceUrl" class="input" type="url" placeholder="https://shopee.vn/..." />
+                </div>
+              </div>
+              <label class="checkbox-row">
+                <input id="affAutoUpdate" type="checkbox" />
+                <span>Đánh dấu bật tự cập nhật giá khi đã gắn API Affiliate</span>
+              </label>
+            </div>
+          </details>
+
+          <button type="submit" id="saveProductBtn" class="btn btn-primary btn-block">
+            Lưu &amp; Đăng lên GitHub
+          </button>
+          <div id="saveProgress" class="hint" style="text-align:center;"></div>
+        </form>
+      </div>
+
+      <!-- Product list -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Danh sách sản phẩm</h2>
+            <p class="card-subtitle">Dùng nút ↑ ↓ để sắp xếp thứ tự hiển thị mặc định trên trang chủ.</p>
+          </div>
+          <button type="button" id="reloadBtn" class="btn btn-outline btn-sm">Tải lại dữ liệu</button>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <input id="adminSearchInput" class="input" type="search" placeholder="Tìm nhanh trong danh sách sản phẩm..." />
+        </div>
+
+        <div id="adminProductList" class="admin-list"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Site Settings -->
+    <section id="tab-settings" class="card is-hidden">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Cài đặt hiển thị Shop &amp; Danh mục</h2>
+          <p class="card-subtitle">Thay đổi tên trang, câu mô tả và danh sách danh mục hiển thị trên trang chủ.</p>
+        </div>
+      </div>
+
+      <form id="settingsForm" style="display:flex;flex-direction:column;gap:16px;max-width:720px;">
+        <div class="form-grid">
+          <div class="field">
+            <label for="setSiteName">Tên trang web</label>
+            <input id="setSiteName" class="input" type="text" required />
+          </div>
+          <div class="field">
+            <label for="setCtaLabel">Chữ mặc định trên nút sản phẩm</label>
+            <input id="setCtaLabel" class="input" type="text" placeholder="Mua ngay" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="setTagline">Mô tả ngắn (dưới tiêu đề)</label>
+          <input id="setTagline" class="input" type="text" />
+        </div>
+
+        <div class="field">
+          <label for="newCategoryInput">Quản lý danh mục</label>
+          <div style="display:flex;gap:8px;">
+            <input id="newCategoryInput" class="input" type="text" placeholder="Nhập danh mục mới (VD: Màn hình)" />
+            <button type="button" id="addCategoryBtn" class="btn btn-outline">Thêm</button>
+          </div>
+          <div id="categoryTagList" class="category-tag-list"></div>
+        </div>
+
+        <div>
+          <button type="submit" id="saveSettingsBtn" class="btn btn-primary">Lưu cài đặt lên GitHub</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tab 3: Future Affiliate API Guide -->
+    <section id="tab-affiliate" class="card is-hidden">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Sẵn sàng mở rộng API Affiliate tự cập nhật giá</h2>
+          <p class="card-subtitle">Cấu trúc dữ liệu hiện tại đã chuẩn hoá để nối AccessTrade / Shopee Affiliate / Lazada Affiliate khi bạn có API key.</p>
+        </div>
+        <span class="pill pill-accesstrade">Đã dựng sẵn khung</span>
+      </div>
+
+      <div class="status-banner is-info">
+        <div>
+          Vì các link rút gọn như <code>s.shopee.vn</code>, <code>vt.tiktok.com</code> thường chặn bot đọc giá trực tiếp, cách ổn định nhất là dùng <strong>API chính thức</strong> từ chương trình Affiliate kết hợp với <strong>GitHub Actions</strong> chạy định kỳ miễn phí ngay trong repo <code>ShopTech</code>.
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:780px;font-size:0.9rem;color:var(--text-muted);">
+        <div>
+          <strong style="color:var(--text);">1. Trường dữ liệu đã gắn sẵn cho mỗi sản phẩm</strong>
+          <p style="margin:6px 0 0;">Trong phần <em>Cài đặt Affiliate API</em> của form thêm/sửa sản phẩm, bạn đã có sẵn:</p>
+          <pre class="code-block">"affiliate": {
+  "provider": "shopee",
+  "productId": "123456789",
+  "shopId": "987654",
+  "sourceUrl": "https://shopee.vn/...",
+  "autoUpdate": true,
+  "lastPriceSyncAt": null
+}</pre>
+        </div>
+
+        <div>
+          <strong style="color:var(--text);">2. File khung đồng bộ giá trong repository</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
+            <li><code>scripts/sync-prices.mjs</code>: nơi gắn hàm gọi API AccessTrade / Shopee Affiliate / Lazada để cập nhật <code>price</code>, <code>originalPrice</code>, <code>priceNote</code> và <code>lastPriceSyncAt</code>.</li>
+            <li><code>.github/workflows/sync-prices.yml</code>: workflow GitHub Actions đã cấu hình sẵn để chạy thủ công hoặc bật lịch tự động mỗi 6 tiếng.</li>
+          </ul>
+        </div>
+
+        <div>
+          <strong style="color:var(--text);">3. Khi nào bạn có API Key</strong>
+          <p style="margin:6px 0 0;">Thêm khoá API vào <strong>GitHub Repo → Settings → Secrets and variables → Actions</strong>, sau đó mở lại cuộc trò chuyện và gửi tên nền tảng (AccessTrade / Shopee / Lazada) để nối code gọi API hoàn chỉnh.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
