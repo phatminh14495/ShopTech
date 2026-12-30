@@ -40,13 +40,19 @@
       </div>
 
       <div class="header-actions">
-        <a href="admin.html" class="btn btn-outline btn-sm">
+        <a href="admin.html" id="headerAdminBtn" class="btn btn-outline btn-sm is-hidden">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 20h9" />
             <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
           </svg>
           Admin
         </a>
+        <span id="headerAccountPill" class="account-pill is-hidden" title="">
+          <span class="acct-dot" aria-hidden="true"></span>
+          <span id="headerAccountName"></span>
+        </span>
+        <button type="button" id="headerLogoutBtn" class="btn btn-ghost btn-sm is-hidden">Đăng xuất</button>
+        <a href="login.html" id="headerLoginBtn" class="btn btn-primary btn-sm">Đăng nhập</a>
       </div>
     </div>
   </header>
@@ -149,12 +155,16 @@
         <strong id="footerBrandName">ShopTech</strong> — Một số liên kết là liên kết tiếp thị (affiliate), giá thực tế có thể thay đổi theo chương trình của nhà bán.
       </div>
       <div class="footer-links">
-        <a href="admin.html">Quản trị (Admin)</a>
+        <a href="admin.html" id="footerAdminLink" class="is-hidden">Quản trị (Admin)</a>
+        <a href="login.html" id="footerLoginLink">Tài khoản</a>
         <a href="https://github.com/phatminh14495/ShopTech" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
