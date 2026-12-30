@@ -1,0 +1,112 @@
+{
+  "site": {
+    "name": "ShopTech",
+    "tagline": "Tuyển chọn thiết bị & phụ kiện công nghệ đáng mua nhất",
+    "ctaLabel": "Mua ngay",
+    "categories": [
+      "Điện thoại",
+      "Laptop",
+      "Phụ kiện",
+      "Âm thanh",
+      "Gaming"
+    ]
+  },
+  "products": [
+    {
+      "id": "demo-gan-65w",
+      "title": "[Mẫu] Củ sạc nhanh GaN 65W 2 cổng USB-C nhỏ gọn",
+      "image": "images/demo-charger.svg",
+      "url": "https://shopee.vn/",
+      "ctaText": "Mua ngay",
+      "price": 490000,
+      "originalPrice": 690000,
+      "priceNote": "Sản phẩm mẫu — thay link trong trang Admin",
+      "currency": "VND",
+      "category": "Phụ kiện",
+      "badge": "Hot",
+      "affiliate": {
+        "provider": "shopee",
+        "productId": "",
+        "shopId": "",
+        "sourceUrl": "",
+        "autoUpdate": false,
+        "lastPriceSyncAt": null
+      },
+      "order": 0,
+      "createdAt": "2026-12-30T13:36:00Z",
+      "updatedAt": "2026-12-30T13:36:00Z"
+    },
+    {
+      "id": "demo-headphones",
+      "title": "[Mẫu] Tai nghe không dây chống ồn chủ động ANC pin 40 giờ",
+      "image": "images/demo-headphones.svg",
+      "url": "https://www.tiktok.com/",
+      "ctaText": "Mua ngay",
+      "price": 890000,
+      "originalPrice": 1190000,
+      "priceNote": "",
+      "currency": "VND",
+      "category": "Âm thanh",
+      "badge": "Sale",
+      "affiliate": {
+        "provider": "tiktok",
+        "productId": "",
+        "shopId": "",
+        "sourceUrl": "",
+        "autoUpdate": false,
+        "lastPriceSyncAt": null
+      },
+      "order": 1,
+      "createdAt": "2026-12-30T13:35:00Z",
+      "updatedAt": "2026-12-30T13:35:00Z"
+    },
+    {
+      "id": "demo-mech-keyboard",
+      "title": "[Mẫu] Bàn phím cơ không dây 75% LED RGB Hot-swap",
+      "image": "images/demo-keyboard.svg",
+      "url": "https://www.lazada.vn/",
+      "ctaText": "Mua ngay",
+      "price": 1250000,
+      "originalPrice": null,
+      "priceNote": "",
+      "currency": "VND",
+      "category": "Gaming",
+      "badge": "Mới",
+      "affiliate": {
+        "provider": "lazada",
+        "productId": "",
+        "shopId": "",
+        "sourceUrl": "",
+        "autoUpdate": false,
+        "lastPriceSyncAt": null
+      },
+      "order": 2,
+      "createdAt": "2026-12-30T13:34:00Z",
+      "updatedAt": "2026-12-30T13:34:00Z"
+    },
+    {
+      "id": "demo-smartwatch",
+      "title": "[Mẫu] Đồng hồ thông minh AMOLED theo dõi sức khoẻ",
+      "image": "images/demo-watch.svg",
+      "url": "https://accesstrade.vn/",
+      "ctaText": "Xem giá",
+      "price": null,
+      "originalPrice": null,
+      "priceNote": "",
+      "currency": "VND",
+      "category": "Điện thoại",
+      "badge": "Đề xuất",
+      "affiliate": {
+        "provider": "accesstrade",
+        "productId": "",
+        "shopId": "",
+        "sourceUrl": "",
+        "autoUpdate": false,
+        "lastPriceSyncAt": null
+      },
+      "order": 3,
+      "createdAt": "2026-12-30T13:33:00Z",
+      "updatedAt": "2026-12-30T13:33:00Z"
+    }
+  ]
+}
