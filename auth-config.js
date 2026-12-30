@@ -9,5 +9,5 @@
 window.SHOPTECH_AUTH_CONFIG = {
   supabaseUrl: "",       // Ví dụ: "https://abcdefghijkl.supabase.co"
   supabaseAnonKey: "",   // Ví dụ: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-  adminEmail: ""         // Ví dụ: "tenban@gmail.com"
+  adminEmail: "phatminh14495@gmail.com"
 };
