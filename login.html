@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập &amp; Đăng ký — ShopTech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Về trang chủ ShopTech">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+          </svg>
+        </span>
+        <span>ShopTech</span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          Trang chủ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+          </svg>
+        </span>
+        <h1 id="authHeading">Đăng nhập ShopTech</h1>
+        <p id="authSubheading">Email Admin sẽ tự động vào thẳng trang quản trị.</p>
+      </div>
+
+      <!-- Notice when Turnstile Site Key is not filled in yet -->
+      <div id="turnstileNotice" class="status-banner is-info is-hidden">
+        <div>
+          Chưa gắn <code>turnstileSiteKey</code> trong <code>auth-config.js</code> — sau khi dán Site Key (Cloudflare Turnstile miễn phí), ô <strong>“Xác thực bạn không phải người máy”</strong> sẽ tự hiện ở bên dưới.
+        </div>
+      </div>
+
+      <!-- Alert box -->
+      <div id="authAlert" class="status-banner is-hidden" role="alert"></div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs" id="authTabs" role="tablist">
+        <button type="button" class="auth-tab is-active" data-mode="login" role="tab">Đăng nhập</button>
+        <button type="button" class="auth-tab" data-mode="signup" role="tab">Đăng ký</button>
+      </div>
+
+      <!-- View 1: Login -->
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" class="input" type="email" autocomplete="email" placeholder="ban@gmail.com" required />
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Mật khẩu</label>
+          <div class="password-wrap">
+            <input id="loginPassword" class="input" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required />
+            <button type="button" class="pw-toggle" data-toggle-pw="loginPassword" aria-label="Hiện/ẩn mật khẩu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="loginTurnstileWrap" class="turnstile-slot is-hidden"></div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">Đăng nhập</button>
+      </form>
+
+      <!-- View 2: Sign Up -->
+      <form id="signupForm" class="is-hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="field">
+          <label for="signupEmail">Email</label>
+          <input id="signupEmail" class="input" type="email" autocomplete="email" placeholder="ban@gmail.com" required />
+        </div>
+
+        <div class="field">
+          <label for="signupPassword">Mật khẩu mạnh</label>
+          <div class="password-wrap">
+            <input id="signupPassword" class="input" type="password" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự..." required />
+            <button type="button" class="pw-toggle" data-toggle-pw="signupPassword" aria-label="Hiện/ẩn mật khẩu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+
+          <div class="strength-wrap" aria-live="polite">
+            <div class="strength-bar">
+              <span class="strength-seg" id="seg1"></span>
+              <span class="strength-seg" id="seg2"></span>
+              <span class="strength-seg" id="seg3"></span>
+              <span class="strength-seg" id="seg4"></span>
+              <span class="strength-seg" id="seg5"></span>
+            </div>
+            <div class="strength-label" id="strengthLabel">Độ mạnh mật khẩu: Chưa nhập</div>
+            <div class="pw-rules">
+              <span class="pw-rule" id="ruleLength">≥ 8 ký tự</span>
+              <span class="pw-rule" id="ruleUpper">Chữ hoa (A-Z)</span>
+              <span class="pw-rule" id="ruleLower">Chữ thường (a-z)</span>
+              <span class="pw-rule" id="ruleDigit">Chữ số (0-9)</span>
+              <span class="pw-rule" id="ruleSpecial">Ký tự đặc biệt (!@#…)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="signupConfirm">Nhập lại mật khẩu</label>
+          <div class="password-wrap">
+            <input id="signupConfirm" class="input" type="password" autocomplete="new-password" placeholder="Xác nhận lại mật khẩu" required />
+            <button type="button" class="pw-toggle" data-toggle-pw="signupConfirm" aria-label="Hiện/ẩn mật khẩu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="hint" id="confirmHint"></span>
+        </div>
+
+        <div id="signupTurnstileWrap" class="turnstile-slot is-hidden"></div>
+
+        <button type="submit" id="signupSubmitBtn" class="btn btn-primary btn-block">Đăng ký tài khoản</button>
+      </form>
+
+      <div class="auth-divider">
+        <span>Quay lại</span>
+        <a href="index.html">Danh sách sản phẩm ShopTech</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
