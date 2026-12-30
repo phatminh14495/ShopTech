@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopTech — Thiết bị &amp; phụ kiện công nghệ tuyển chọn</title>
+  <meta name="description" content="Tuyển chọn thiết bị, gadget và phụ kiện công nghệ đáng mua nhất." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ShopTech Trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+          </svg>
+        </span>
+        <span id="headerBrandName">ShopTech</span>
+      </a>
+
+      <div class="header-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Tìm sản phẩm, phụ kiện, danh mục..."
+          autocomplete="off"
+          aria-label="Tìm kiếm sản phẩm"
+        />
+      </div>
+
+      <div class="header-actions">
+        <a href="admin.html" class="btn btn-outline btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+          Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <h1 id="heroTitle">ShopTech</h1>
+            <p id="heroTagline">Tuyển chọn thiết bị &amp; phụ kiện công nghệ đáng mua nhất</p>
+          </div>
+          <div class="hero-stats" id="productCountBadge">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="productCountText">Đang tải sản phẩm...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="mobile-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          id="mobileSearchInput"
+          type="search"
+          placeholder="Tìm sản phẩm..."
+          autocomplete="off"
+          aria-label="Tìm kiếm sản phẩm"
+        />
+      </div>
+
+      <div class="toolbar">
+        <div class="category-chips" id="categoryChips" role="tablist" aria-label="Lọc theo danh mục">
+          <button type="button" class="chip is-active" data-category="all">Tất cả</button>
+        </div>
+
+        <label class="sr-only" for="sortSelect">Sắp xếp sản phẩm</label>
+        <select id="sortSelect" class="sort-select" aria-label="Sắp xếp sản phẩm">
+          <option value="order">Đề xuất (Admin)</option>
+          <option value="newest">Mới nhất</option>
+          <option value="price-asc">Giá thấp → cao</option>
+          <option value="price-desc">Giá cao → thấp</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite">
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-lines">
+            <div class="skeleton-line" style="width: 45%"></div>
+            <div class="skeleton-line" style="width: 90%"></div>
+            <div class="skeleton-line" style="width: 60%"></div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-lines">
+            <div class="skeleton-line" style="width: 40%"></div>
+            <div class="skeleton-line" style="width: 85%"></div>
+            <div class="skeleton-line" style="width: 55%"></div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-lines">
+            <div class="skeleton-line" style="width: 50%"></div>
+            <div class="skeleton-line" style="width: 92%"></div>
+            <div class="skeleton-line" style="width: 65%"></div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-lines">
+            <div class="skeleton-line" style="width: 42%"></div>
+            <div class="skeleton-line" style="width: 80%"></div>
+            <div class="skeleton-line" style="width: 50%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="state-box is-hidden" id="emptyState">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto; color: #94a3b8" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <h3 id="emptyTitle">Không tìm thấy sản phẩm phù hợp</h3>
+        <p id="emptyDesc">Thử đổi từ khoá tìm kiếm hoặc chọn danh mục khác.</p>
+        <button type="button" class="btn btn-outline btn-sm" id="resetFilterBtn">Xem tất cả sản phẩm</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerBrandName">ShopTech</strong> — Một số liên kết là liên kết tiếp thị (affiliate), giá thực tế có thể thay đổi theo chương trình của nhà bán.
+      </div>
+      <div class="footer-links">
+        <a href="admin.html">Quản trị (Admin)</a>
+        <a href="https://github.com/phatminh14495/ShopTech" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
