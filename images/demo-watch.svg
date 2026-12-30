@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg4)"/>
+  <ellipse cx="300" cy="458" rx="90" ry="18" fill="#0f172a" opacity="0.1"/>
+  <!-- Smartwatch straps -->
+  <rect x="250" y="110" width="100" height="105" rx="22" fill="#334155"/>
+  <rect x="250" y="385" width="100" height="105" rx="22" fill="#334155"/>
+  <!-- Case -->
+  <rect x="206" y="196" width="188" height="208" rx="44" fill="#94a3b8"/>
+  <rect x="214" y="204" width="172" height="192" rx="38" fill="#0f172a"/>
+  <!-- Crown -->
+  <rect x="392" y="255" width="14" height="38" rx="6" fill="#64748b"/>
+  <!-- Screen UI -->
+  <text x="300" y="294" text-anchor="middle" font-family="system-ui, sans-serif" font-size="48" font-weight="800" fill="#f8fafc">09:41</text>
+  <rect x="250" y="318" width="100" height="10" rx="5" fill="#1e293b"/>
+  <rect x="250" y="318" width="72" height="10" rx="5" fill="#22c55e"/>
+  <rect x="250" y="338" width="100" height="10" rx="5" fill="#1e293b"/>
+  <rect x="250" y="338" width="54" height="10" rx="5" fill="#38bdf8"/>
+  <text x="300" y="530" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#475569">Ảnh mẫu — Thay trong Admin</text>
+</svg>
