@@ -79,12 +79,18 @@ Repo đã chuẩn bị sẵn:
 
 Khi muốn bật, bạn chỉ cần điền logic gọi API chính thức cho nền tảng tương ứng trong `scripts/sync-prices.mjs` và bật `autoUpdate: true` cho sản phẩm trong trang Admin.
 
-## Ẩn/hiện nút Admin trên trang chủ
+## Đăng nhập Supabase + Xác thực người máy (Cloudflare Turnstile)
 
-Nút **Admin** ở header và link **Quản trị (Admin)** ở footer **mặc định ẩn hoàn toàn** với khách truy cập.
-- Trên trình duyệt của riêng bạn, chỉ cần mở 1 lần:
-  `https://phatminh14495.github.io/ShopTech/?admin=1`
-  *(hoặc lưu GitHub Token trong `admin.html`)* là nút **Admin** sẽ tự hiện trên máy của bạn.
-- Để ẩn lại trên máy đó, mở:
-  `https://phatminh14495.github.io/ShopTech/?admin=0`
-- Hoặc bạn cứ đánh dấu (bookmark) thẳng link `https://phatminh14495.github.io/ShopTech/admin.html`. Mọi thao tác sửa/đăng sản phẩm đều bắt buộc phải có **GitHub Personal Access Token** của bạn nên người khác không thể thay đổi dữ liệu.
+- **Không cần mã OTP email** — người dùng đăng ký bằng Email + Mật khẩu mạnh (≥ 8 ký tự, chữ hoa, chữ thường, số, ký tự đặc biệt) và xác thực **“Bạn không phải người máy”** bằng **Cloudflare Turnstile** (miễn phí).
+- Nút **Admin** trên trang chủ **mặc định ẩn hoàn toàn** — chỉ khi đăng nhập bằng đúng `adminEmail` (`phatminh14495@gmail.com`) thì nút **Admin** mới hiện ra và chuyển thẳng vào `admin.html`.
+
+### Các bước bật trong Supabase & Cloudflare
+1. Trong **Supabase** (`phatminh14495's Project`):
+   - Vào **Authentication → Sign In / Providers → Email** → **TẮT `Confirm email`** → **Save**.
+2. Trên **Cloudflare** (gói miễn phí):
+   - Vào **Cloudflare Dashboard → Turnstile → Add widget**.
+   - **Hostname:** `phatminh14495.github.io`
+   - **Widget Mode:** `Managed`
+   - Tạo xong sẽ nhận **2 mã**:
+     - **Site Key** (công khai) → điền vào `turnstileSiteKey` trong [`auth-config.js`](auth-config.js).
+     - **Secret Key** (bí mật — KHÔNG đưa lên GitHub!) → dán vào **Supabase → Authentication → Attack Protection → Enable CAPTCHA protection → Cloudflare Turnstile**.
